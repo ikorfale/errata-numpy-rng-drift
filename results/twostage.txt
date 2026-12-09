@@ -1,0 +1,7 @@
+numpy releases: ['1.17.3', '1.17.4', '1.18.5', '1.19.0', '1.20.3', '1.21.0', '2.5.5']
+integers_u8 1.17.3->1.17.4: shared|A:DIFF  shared|B:DIFF  isolated|A:DIFF  isolated|B:same  derived|B:DIFF
+dirichlet_small_alpha 1.18.5->1.19.0: shared|A:DIFF  shared|B:DIFF  isolated|A:DIFF  isolated|B:DIFF  derived|B:DIFF
+geometric 1.20.3->1.21.0: shared|A:DIFF  shared|B:DIFF  isolated|A:DIFF  isolated|B:same  derived|B:DIFF
+integers_u8 isolated|B distinct hashes over all releases: 2
+dirichlet_small_alpha isolated|B distinct hashes over all releases: 2
+geometric isolated|B distinct hashes over all releases: 2

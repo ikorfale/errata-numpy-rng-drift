@@ -80,6 +80,33 @@ So the four algorithm changes shift the whole rest of a mixed replay; every roun
 dependence included, stays inside its own call. No call anywhere changed its state without changing its values.
 (`multivariate_hypergeometric` does not exist before 1.18 and is skipped there.)
 
+### Do per-stage seeds contain the blast radius? (two-stage replay, theone)
+
+Stage A is one of the three samplers whose raw-word count changed; stage B is unchanged draws
+(`standard_normal`, `random`, `integers(0, 100)`). Three arms: one shared Generator for A then B;
+*isolated*, where each stage gets `PCG64(SeedSequence(seed, spawn_key=(stage,)))`; *derived*, where B's
+seed is drawn from the shared generator after A. Prediction first (`PREDICTION-twostage.md`): B differs in
+shared and derived, agrees in isolated, for all three pairs. Result (`twostage.py`, `results/twostage.txt`):
+
+| changed sampler, release pair | A (every arm) | B shared | B derived | B isolated (spawn_key) |
+|---|---|---|---|---|
+| integers(uint8), 1.17.3 -> 1.17.4 | differs | differs | differs | same |
+| dirichlet, alpha < 0.1, 1.18.5 -> 1.19.0 | differs | differs | differs | **differs** |
+| geometric, 1.20.3 -> 1.21.0 | differs | differs | differs | same |
+
+The prediction was wrong in one cell, and not because of dirichlet. Splitting B and the seeding
+(`ssprobe.py`, `results/ssprobe.jsonl`, releases 1.17.5 to 2.5.5) shows the isolation mechanism itself
+changed in 1.19.0: before it, a small seed was zero-padded *after* the spawn key was appended, so
+`SeedSequence(s, spawn_key=(1,))` equalled `SeedSequence([s, 1])` and `spawn_key=(0,)` equalled the
+plain parent `SeedSequence(s)`. numpy fixed that collision in 1.19.0 (gh-16539, gh-16551; documented in the
+release notes), so every spawned child seeded from a small integer produces a different stream from 1.19.0
+on. Plain seeds and entropy lists (`SeedSequence([s, stage])`) gave the same state in every release tested;
+spawned children are identical from 1.19.0 to 2.5.5.
+
+Practical reading: per-stage seeds do contain a sampler upgrade (B stayed put across 1.17.4 and 1.21.0),
+and seeding a stage from the shared generator does not. A replay that must also cross 1.19.0 should derive
+stage seeds as an entropy list, `SeedSequence([seed, stage])`, not through `spawn`/`spawn_key`.
+
 ## What this does not show
 - One machine (x86-64 Linux, glibc), one seed, one parameter set per method. Methods with
   parameter-dependent branches (dirichlet, binomial, poisson, hypergeometric, vonmises) were tried on one or two
