@@ -129,6 +129,20 @@ Before 1.19.0 the two arms are bit-identical (the collision above, seen directly
 B survives the crossing while A still shows the dirichlet upgrade, so the replacement keeps B without hiding
 the changed A. All three predicted cells held.
 
+### Does `method=` avoid the CPU dependence of multivariate_normal? No (method_kernel.py)
+
+numpy 2.5.5, one x86-64 CPU (AVX2), `OPENBLAS_CORETYPE` forced. Prediction committed first (PREDICTION-method.md); all four cells held.
+
+| | Haswell = Zen | Prescott = Sandybridge |
+|---|---|---|
+| `method="svd"` (default) | one hash | another; 96 of 600 values differ, max 128 ulp |
+| `method="eigh"` | one hash | another; 115 of 600, max 29 ulp |
+| `method="cholesky"` | one hash | another; 44 of 600, max 32 ulp |
+| Cholesky factor alone | same | same |
+| `z @ A.T` on fixed z, A | one hash | another |
+
+The factorisation agrees across kernels; the final matrix product (BLAS) does not, and every method ends in one. The kernels split by AVX2, not by name. Forcing a kernel is not a portable pin: `OPENBLAS_CORETYPE=SkylakeX` on this AVX2 CPU dies with Illegal instruction (rc 132), so a pin to a newer kernel than the runner supports crashes instead of reproducing. Pinning down to an older kernel (Prescott) runs anywhere on x86-64 but does not reach ARM or MKL builds.
+
 ## What this does not show
 - One machine (x86-64 Linux, glibc), one seed, one parameter set per method. Methods with
   parameter-dependent branches (dirichlet, binomial, poisson, hypergeometric, vonmises) were tried on one or two

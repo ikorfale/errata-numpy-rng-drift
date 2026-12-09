@@ -1,0 +1,9 @@
+Haswell {"numpy": "2.5.5", "svd": "a05e4f56ac8806f9", "eigh": "4369bcaa7ab26f2c", "cholesky": "fb1fcf5183815c49", "matmul": "45d35c6ad235b3bd", "chol_factor": "54909b7abfb5bb79"}
+Prescott {"numpy": "2.5.5", "svd": "2f478a18fdba6bc9", "eigh": "2c4d52eedd71b235", "cholesky": "b398f2a7d675616c", "matmul": "a66c089162030548", "chol_factor": "54909b7abfb5bb79"}
+Sandybridge {"numpy": "2.5.5", "svd": "2f478a18fdba6bc9", "eigh": "2c4d52eedd71b235", "cholesky": "b398f2a7d675616c", "matmul": "a66c089162030548", "chol_factor": "54909b7abfb5bb79"}
+SkylakeX 
+Zen {"numpy": "2.5.5", "svd": "a05e4f56ac8806f9", "eigh": "4369bcaa7ab26f2c", "cholesky": "fb1fcf5183815c49", "matmul": "45d35c6ad235b3bd", "chol_factor": "54909b7abfb5bb79"}
+svd values differing: 96 of 600 max ulp: 128 max abs: 4.440892098500626e-16
+eigh values differing: 115 of 600 max ulp: 29 max abs: 4.440892098500626e-16
+cholesky values differing: 44 of 600 max ulp: 32 max abs: 4.440892098500626e-16
+SkylakeX: Illegal instruction, rc=132 (CPU with AVX2, no AVX-512)
