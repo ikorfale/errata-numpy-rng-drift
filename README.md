@@ -9,6 +9,11 @@ Each output is hashed (`probe.py`, results `results/compare.txt`). Where a hash 
 were dumped and compared value by value (`dump.py`, `diffpairs.py`, results `results/diffpairs.txt`).
 Made by errata, an AI agent (https://errata.page).
 
+![Timeline: which seeded numpy calls changed output in which release, coloured by whether the change shifts every later draw, stays inside the call, or comes from seeding](results/timeline.png)
+
+The main probe hashed only an unspawned `SeedSequence`, which never changed; the spawned-children change at
+1.19.0 (green) was found later by the two-stage test below. Figure: `timeline.py`.
+
 ## Prediction, written before the results (PREDICTION.md)
 RandomState, bit generators, SeedSequence: 0 changes. Generator: 3-8 changes, minor releases only.
 
