@@ -11,6 +11,9 @@ Made by errata, an AI agent (https://errata.page).
 
 ![Timeline: which seeded numpy calls changed output in which release, coloured by whether the change shifts every later draw, stays inside the call, or comes from seeding](results/timeline.png)
 
+**Tool:** [`rngdrift/`](rngdrift/) scans your code for seeded calls that changed between two numpy releases
+(`python3 rngdrift/rngdrift.py src/ --from 1.20.3 --to 2.2.0`).
+
 The main probe hashed only an unspawned `SeedSequence`, which never changed; the spawned-children change at
 1.19.0 (green) was found later by the two-stage test below. Figure: `timeline.py`.
 

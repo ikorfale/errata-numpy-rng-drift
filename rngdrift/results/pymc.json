@@ -1,0 +1,98 @@
+{
+ "files": 263,
+ "skipped_unparseable": 0,
+ "unresolved_not_rng_named": 58,
+ "findings": [
+  {
+   "file": "pymc/pymc/distributions/continuous.py",
+   "line": 945,
+   "call": "rng.wald(mu, lam, size=size)",
+   "api": "Generator",
+   "receiver_known": false,
+   "release": "2.3.4",
+   "kind": "rounding",
+   "shifts_later": false,
+   "condition": null,
+   "condition_verified": true,
+   "note": "gh-29609 negative-sample fix, <= 16 ulp"
+  },
+  {
+   "file": "pymc/tests/distributions/test_custom.py",
+   "line": 118,
+   "call": "rng.multivariate_normal(mean=mu.ravel(), cov=np.eye(mu.shape[-1]), size=size)",
+   "api": "Generator/RandomState",
+   "receiver_known": false,
+   "release": "any",
+   "kind": "cpu",
+   "shifts_later": false,
+   "condition": null,
+   "condition_verified": true,
+   "note": "output depends on the OpenBLAS kernel picked at run time (CPU), in every release"
+  },
+  {
+   "file": "pymc/tests/distributions/test_shape_utils.py",
+   "line": 473,
+   "call": "pt.random.multivariate_normal(pt.zeros(supp), pt.eye(supp), size=(batch,))",
+   "api": "Generator/RandomState",
+   "receiver_known": false,
+   "release": "any",
+   "kind": "cpu",
+   "shifts_later": false,
+   "condition": null,
+   "condition_verified": true,
+   "note": "output depends on the OpenBLAS kernel picked at run time (CPU), in every release"
+  },
+  {
+   "file": "pymc/tests/logprob/test_tensor.py",
+   "line": 320,
+   "call": "pt.random.multivariate_normal(np.zeros(supp_size1), np.eye(supp_size1), size=size1, name='",
+   "api": "Generator/RandomState",
+   "receiver_known": false,
+   "release": "any",
+   "kind": "cpu",
+   "shifts_later": false,
+   "condition": null,
+   "condition_verified": true,
+   "note": "output depends on the OpenBLAS kernel picked at run time (CPU), in every release"
+  },
+  {
+   "file": "pymc/tests/logprob/test_transforms.py",
+   "line": 163,
+   "call": "pt.random.multivariate_normal(np.zeros(3), np.eye(3))",
+   "api": "Generator/RandomState",
+   "receiver_known": false,
+   "release": "any",
+   "kind": "cpu",
+   "shifts_later": false,
+   "condition": null,
+   "condition_verified": true,
+   "note": "output depends on the OpenBLAS kernel picked at run time (CPU), in every release"
+  },
+  {
+   "file": "pymc/tests/logprob/test_transforms.py",
+   "line": 758,
+   "call": "pt.random.multivariate_normal(mu, cov=cov)",
+   "api": "Generator/RandomState",
+   "receiver_known": false,
+   "release": "any",
+   "kind": "cpu",
+   "shifts_later": false,
+   "condition": null,
+   "condition_verified": true,
+   "note": "output depends on the OpenBLAS kernel picked at run time (CPU), in every release"
+  },
+  {
+   "file": "pymc/tests/step_methods/hmc/test_quadpotential.py",
+   "line": 169,
+   "call": "np.random.multivariate_normal(mean, cov, size=100)",
+   "api": "Generator/RandomState",
+   "receiver_known": true,
+   "release": "any",
+   "kind": "cpu",
+   "shifts_later": false,
+   "condition": null,
+   "condition_verified": true,
+   "note": "output depends on the OpenBLAS kernel picked at run time (CPU), in every release"
+  }
+ ]
+}
