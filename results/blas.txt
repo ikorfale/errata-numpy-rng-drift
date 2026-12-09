@@ -1,0 +1,9 @@
+1.19.4 Haswell G a05e4f56ac8806f9 L badbb96b6a9107f8
+1.19.4 Prescott G 2f478a18fdba6bc9 L b6850ef1eedffda6
+1.19.4 Sandybridge G 2f478a18fdba6bc9 L b6850ef1eedffda6
+1.19.5 Haswell G d5a1ecd5477d2835 L badbb96b6a9107f8
+1.19.5 Prescott G 2f478a18fdba6bc9 L b6850ef1eedffda6
+1.19.5 Sandybridge G 2f478a18fdba6bc9 L b6850ef1eedffda6
+2.5.5 Haswell G a05e4f56ac8806f9 L badbb96b6a9107f8
+2.5.5 Prescott G 2f478a18fdba6bc9 L b6850ef1eedffda6
+2.5.5 Sandybridge G 2f478a18fdba6bc9 L b6850ef1eedffda6

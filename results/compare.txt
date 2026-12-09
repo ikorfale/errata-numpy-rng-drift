@@ -1,0 +1,31 @@
+skip 1.17.0 no wheel
+skip 1.17.1 no wheel
+skip 1.17.2 no wheel
+83 releases probed: 1.17.3 .. 2.5.5
+overlap 1.24.4: py3.10.22 vs py3.8.20: 0 differ []
+overlap 1.26.4: py3.12.16 vs py3.10.22: 0 differ []
+overlap 2.2.6: py3.12.16 vs py3.10.22: 0 differ []
+
+105 functions; changed at least once: 11
+  G.dirichlet_small_alpha: 1.18.5->1.19.0
+  G.geometric: 1.20.3->1.21.0
+  G.integers_u8: 1.17.3->1.17.4
+  G.mvhypergeometric: 1.17.5->1.18.0 (ERR)
+  G.mvnormal: 1.18.2->1.18.3, 1.19.4->1.19.5, 1.19.5->1.20.0
+  G.pareto: 1.21.6->1.22.0
+  G.power: 1.21.6->1.22.0
+  G.random_f32: 1.21.6->1.22.0
+  G.rayleigh: 1.20.3->1.21.0
+  G.wald: 2.3.3->2.3.4
+  L.rayleigh: 1.20.3->1.21.0
+
+by release:
+  1.17.4 (patch): 1: G.integers_u8
+  1.18.0 (minor): 1: G.mvhypergeometric
+  1.18.3 (patch): 1: G.mvnormal
+  1.19.0 (minor): 1: G.dirichlet_small_alpha
+  1.19.5 (patch): 1: G.mvnormal
+  1.20.0 (minor): 1: G.mvnormal
+  1.21.0 (minor): 3: G.geometric G.rayleigh L.rayleigh
+  1.22.0 (minor): 3: G.pareto G.power G.random_f32
+  2.3.4 (patch): 1: G.wald
