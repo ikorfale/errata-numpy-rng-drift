@@ -2,7 +2,7 @@
 
     python3 rngdrift.py src/ tests/ --from 1.20.3 --to 2.2.0
 
-A single file, no dependencies, Python 3.9+. It parses your code with `ast` (nothing is imported or run) and
+A single file, no dependencies, Python 3.10+ (CI: 3.10, 3.12, 3.14). It parses your code with `ast` (nothing is imported or run) and
 lists every seeded numpy random call whose output changed between the two releases, according to the
 measurement in this repository (83 numpy wheels, 1.17.3 to 2.5.5, x86-64 Linux). For each one it says
 whether the change gives **unrelated new values** or **rounding only**, and whether it **shifts every later
