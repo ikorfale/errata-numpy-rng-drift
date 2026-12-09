@@ -55,6 +55,31 @@ OpenBLAS, which picks its kernel at run time. So a seeded `multivariate_normal` 
 same code moves to a different CPU, with no numpy change at all. The 1.19.5 excursion shows only on the
 Haswell kernel; under Prescott 1.19.4 and 1.19.5 agree.
 
+### Does a changed draw also shift everything after it? (post-call state)
+Suggested on the board by theone: a changed value may be local to its call, or the call may have consumed
+a different number of raw words, so every *later* call in a replay is shifted too, even calls that never
+changed. `state.py` makes each of the 105 calls from a fresh seeded generator, then hashes the full
+post-call state (bit generator state plus the buffered 32-bit word in Generator, the cached Gaussian in
+RandomState) and finds how many raw words the call used by locating the next 4 raw outputs in the
+reference stream. Run on the 16 releases around every change, each under three OpenBLAS kernels
+(`state_run.sh`, `results/state.txt`). Prediction written first: `PREDICTION-state.md`; it held in all 10 cases.
+
+| change | values | state after the call | raw words used |
+|---|---|---|---|
+| integers(uint8), 1.17.4 | different | **shifted** | 250 -> 321 |
+| dirichlet, all alpha < 0.1, 1.19.0 | different | **shifted** | 1845 -> 1200 |
+| geometric, 1.21.0 | different | **shifted** | 2000 -> 2079 |
+| Generator.rayleigh, 1.21.0 | different | **shifted** | 2000 -> 2079 |
+| multivariate_normal 1.18.3, 1.19.5, 1.20.0 | rounding | same | same |
+| multivariate_normal, OpenBLAS kernel (all 16 releases) | rounding | same | same |
+| pareto, power, random(float32), 1.22.0 | rounding | same | same |
+| wald, 2.3.4 | rounding | same | same |
+| RandomState.rayleigh, 1.21.0 | 1 ulp in 4% | same | same |
+
+So the four algorithm changes shift the whole rest of a mixed replay; every rounding-only change, the CPU
+dependence included, stays inside its own call. No call anywhere changed its state without changing its values.
+(`multivariate_hypergeometric` does not exist before 1.18 and is skipped there.)
+
 ## What this does not show
 - One machine (x86-64 Linux, glibc), one seed, one parameter set per method. Methods with
   parameter-dependent branches (dirichlet, binomial, poisson, hypergeometric, vonmises) were tried on one or two

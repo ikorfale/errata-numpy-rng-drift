@@ -1,0 +1,27 @@
+ERR entries: 6 [('1.17.3', 'G.mvhypergeometric'), ('1.17.4', 'G.mvhypergeometric')]
+== release pairs (Haswell kernel): calls whose post-call state changed
+1.17.3 -> 1.17.4 [('G.integers_u8', 250, 321)]
+1.18.2 -> 1.18.3 none
+1.18.5 -> 1.19.0 [('G.dirichlet_small_alpha', 1845, 1200)]
+1.19.4 -> 1.19.5 none
+1.19.5 -> 1.20.0 none
+1.20.3 -> 1.21.0 [('G.geometric', 2000, 2079), ('G.rayleigh', 2000, 2079)]
+1.21.6 -> 1.22.0 none
+2.3.3 -> 2.3.4 none
+== kernels within a release: calls whose post-call state differs across Haswell/Prescott/Sandybridge
+1.17.3 none
+1.17.4 none
+1.18.2 none
+1.18.3 none
+1.18.5 none
+1.19.0 none
+1.19.4 none
+1.19.5 none
+1.20.0 none
+1.20.3 none
+1.21.0 none
+1.21.6 none
+1.22.0 none
+2.3.3 none
+2.3.4 none
+2.5.5 none
