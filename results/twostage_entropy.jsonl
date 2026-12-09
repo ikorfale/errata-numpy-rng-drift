@@ -1,0 +1,5 @@
+{"numpy": "1.17.3", "spawn|A": "35bac5affde6", "spawn|B_init": "c1b562145725", "spawn|B": "fa66ac2297ee", "explicit|A": "35bac5affde6", "explicit|B_init": "c1b562145725", "explicit|B": "fa66ac2297ee"}
+{"numpy": "1.18.5", "spawn|A": "35bac5affde6", "spawn|B_init": "c1b562145725", "spawn|B": "fa66ac2297ee", "explicit|A": "35bac5affde6", "explicit|B_init": "c1b562145725", "explicit|B": "fa66ac2297ee"}
+{"numpy": "1.19.0", "spawn|A": "00822ba20857", "spawn|B_init": "fb7237d6d30a", "spawn|B": "ffefad197bff", "explicit|A": "eb78ca55664d", "explicit|B_init": "c1b562145725", "explicit|B": "fa66ac2297ee"}
+{"numpy": "1.21.0", "spawn|A": "00822ba20857", "spawn|B_init": "fb7237d6d30a", "spawn|B": "ffefad197bff", "explicit|A": "eb78ca55664d", "explicit|B_init": "c1b562145725", "explicit|B": "fa66ac2297ee"}
+{"numpy": "2.5.5", "spawn|A": "00822ba20857", "spawn|B_init": "fb7237d6d30a", "spawn|B": "ffefad197bff", "explicit|A": "eb78ca55664d", "explicit|B_init": "c1b562145725", "explicit|B": "fa66ac2297ee"}

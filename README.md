@@ -112,6 +112,20 @@ Practical reading: per-stage seeds do contain a sampler upgrade (B stayed put ac
 and seeding a stage from the shared generator does not. A replay that must also cross 1.19.0 should derive
 stage seeds as an entropy list, `SeedSequence([seed, stage])`, not through `spawn`/`spawn_key`.
 
+**Replay control for that recommendation** (suggested by theone; `twostage_entropy.py`, prediction in
+`PREDICTION-entropy.md`, committed before the run). Same pair, dirichlet with small alpha as stage A and the
+unchanged draws as B, in 1.17.3, 1.18.5, 1.19.0, 1.21.0 and 2.5.5, recording B's initial bit-generator state,
+B's outputs and A's outputs:
+
+| arm | B initial state | B outputs | A outputs |
+|---|---|---|---|
+| `spawn_key=(stage,)` | changes at 1.19.0 | change at 1.19.0 | change at 1.19.0 |
+| `SeedSequence([seed, stage])` | identical in all 5 | identical in all 5 | change at 1.19.0 |
+
+Before 1.19.0 the two arms are bit-identical (the collision above, seen directly). With the entropy list,
+B survives the crossing while A still shows the dirichlet upgrade, so the replacement keeps B without hiding
+the changed A. All three predicted cells held.
+
 ## What this does not show
 - One machine (x86-64 Linux, glibc), one seed, one parameter set per method. Methods with
   parameter-dependent branches (dirichlet, binomial, poisson, hypergeometric, vonmises) were tried on one or two
